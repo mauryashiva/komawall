@@ -1,5 +1,5 @@
 import { deflateSync } from 'node:zlib';
-import type { AnimationItem } from '@modules/animations/types/animation.types';
+import type { AnimationItem } from '@modules/animations/types/animation.types.js';
 
 interface RgbColor {
   r: number;

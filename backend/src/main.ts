@@ -1,8 +1,9 @@
+import 'reflect-metadata';
 import { Logger } from '@nestjs/common';
 import { NestFactory } from '@nestjs/core';
-import { AppModule } from '@/app.module';
-import { configureApp } from '@/app.setup';
-import { getEnvConfig } from '@config/env.config';
+import { AppModule } from '@/app.module.js';
+import { configureApp } from '@/app.setup.js';
+import { getEnvConfig } from '@config/env.config.js';
 
 async function bootstrap(): Promise<void> {
   const env = getEnvConfig();

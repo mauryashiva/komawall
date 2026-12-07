@@ -1,13 +1,13 @@
 import { Global, Module } from '@nestjs/common';
-import { getEnvConfig } from '@config/env.config';
-import { CloudinaryStorageProvider } from '@modules/storage/providers/cloudinary-storage.provider';
-import { LocalStorageProvider } from '@modules/storage/providers/local-storage.provider';
-import { SupabaseStorageProvider } from '@modules/storage/providers/supabase-storage.provider';
-import { StorageController } from '@modules/storage/storage.controller';
+import { getEnvConfig } from '@config/env.config.js';
+import { CloudinaryStorageProvider } from '@modules/storage/providers/cloudinary-storage.provider.js';
+import { LocalStorageProvider } from '@modules/storage/providers/local-storage.provider.js';
+import { SupabaseStorageProvider } from '@modules/storage/providers/supabase-storage.provider.js';
+import { StorageController } from '@modules/storage/storage.controller.js';
 import {
   STORAGE_PROVIDER_TOKEN,
   type StorageProvider,
-} from '@modules/storage/storage.types';
+} from '@modules/storage/storage.types.js';
 
 export function createStorageProvider(): StorageProvider {
   const env = getEnvConfig();

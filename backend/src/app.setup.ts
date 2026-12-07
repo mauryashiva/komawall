@@ -3,9 +3,9 @@ import {
   StandardSchemaValidationPipe,
 } from '@nestjs/common';
 import helmet from 'helmet';
-import { HttpExceptionFilter } from '@common/filters/http-exception.filter';
-import { ResponseEnvelopeInterceptor } from '@common/interceptors/response-envelope.interceptor';
-import { getEnvConfig } from '@config/env.config';
+import { HttpExceptionFilter } from '@common/filters/http-exception.filter.js';
+import { ResponseEnvelopeInterceptor } from '@common/interceptors/response-envelope.interceptor.js';
+import { getEnvConfig } from '@config/env.config.js';
 
 /**
  * Shared NestJS HTTP pipeline configuration used by both standalone

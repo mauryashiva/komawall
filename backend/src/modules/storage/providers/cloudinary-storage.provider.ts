@@ -1,6 +1,6 @@
 import { createHash, randomBytes } from 'node:crypto';
 import { BadGatewayException, GatewayTimeoutException } from '@nestjs/common';
-import { getEnvConfig } from '@config/env.config';
+import { getEnvConfig } from '@config/env.config.js';
 import type {
   DirectUploadRequest,
   DirectUploadSession,
@@ -8,7 +8,7 @@ import type {
   StorageProvider,
   StoredAssetResult,
   UploadAssetInput,
-} from '@modules/storage/storage.types';
+} from '@modules/storage/storage.types.js';
 
 interface CloudinaryUploadResponse {
   public_id: string;

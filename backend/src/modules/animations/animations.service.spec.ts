@@ -1,18 +1,18 @@
 import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
-import { getEnvConfig } from '@config/env.config';
-import { AnimationsService } from '@modules/animations/animations.service';
+import { getEnvConfig } from '@config/env.config.js';
+import { AnimationsService } from '@modules/animations/animations.service.js';
 import {
   ANIMATION_REPOSITORY,
   InMemoryAnimationRepository,
-} from '@modules/animations/repositories/animation.repository';
+} from '@modules/animations/repositories/animation.repository.js';
 import {
   STORAGE_PROVIDER_TOKEN,
   type StorageProvider,
   type StoredAssetResult,
   type UploadAssetInput,
   type UploadedMediaFile,
-} from '@modules/storage/storage.types';
+} from '@modules/storage/storage.types.js';
 
 class MockStorageProvider implements StorageProvider {
   readonly providerName = 'cloudinary' as const;

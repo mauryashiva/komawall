@@ -1,12 +1,12 @@
 import { randomBytes } from 'node:crypto';
 import { BadGatewayException, GatewayTimeoutException } from '@nestjs/common';
-import { getEnvConfig } from '@config/env.config';
+import { getEnvConfig } from '@config/env.config.js';
 import {
   resolveSafeExtension,
   type StorageProvider,
   type StoredAssetResult,
   type UploadAssetInput,
-} from '@modules/storage/storage.types';
+} from '@modules/storage/storage.types.js';
 
 const UPLOAD_TIMEOUT_MS = 300_000;
 

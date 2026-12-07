@@ -1,4 +1,4 @@
-import type { AnimationItem } from '@modules/animations/types/animation.types';
+import type { AnimationItem } from '@modules/animations/types/animation.types.js';
 
 export const ANIMATIONS_SEED: AnimationItem[] = [
   {

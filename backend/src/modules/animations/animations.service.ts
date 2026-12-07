@@ -7,34 +7,34 @@ import {
   NotFoundException,
   type OnModuleInit,
 } from '@nestjs/common';
-import { getEnvConfig } from '@config/env.config';
+import { getEnvConfig } from '@config/env.config.js';
 import {
   generateLiveWallpaperHtml,
   generateWallpaperPng,
-} from '@modules/animations/generators/wallpaper-asset.generator';
+} from '@modules/animations/generators/wallpaper-asset.generator.js';
 import {
   ANIMATION_REPOSITORY,
   type AnimationRepository,
-} from '@modules/animations/repositories/animation.repository';
+} from '@modules/animations/repositories/animation.repository.js';
 import {
   AnimationCategoryValues,
   type ListAnimationsQuery,
   type RegisterDirectUploadBody,
   type UploadAnimationBody,
   type UploadSignatureBody,
-} from '@modules/animations/schemas/animation.schemas';
+} from '@modules/animations/schemas/animation.schemas.js';
 import type {
   AnimationCategory,
   AnimationItem,
   AnimationPublicItem,
   CliWallpaperManifest,
-} from '@modules/animations/types/animation.types';
+} from '@modules/animations/types/animation.types.js';
 import {
   STORAGE_PROVIDER_TOKEN,
   type DirectUploadSession,
   type StorageProvider,
   type UploadedMediaFile,
-} from '@modules/storage/storage.types';
+} from '@modules/storage/storage.types.js';
 
 const ALLOWED_VIDEO_MIMES = new Set(['video/mp4', 'video/webm']);
 const ALLOWED_IMAGE_MIMES = new Set(['image/png', 'image/jpeg', 'image/webp']);

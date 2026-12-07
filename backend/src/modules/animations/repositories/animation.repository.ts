@@ -2,9 +2,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { Injectable } from '@nestjs/common';
-import { getEnvConfig } from '@config/env.config';
-import { ANIMATIONS_SEED } from '@modules/animations/data/animations.seed';
-import type { AnimationItem } from '@modules/animations/types/animation.types';
+import { getEnvConfig } from '@config/env.config.js';
+import { ANIMATIONS_SEED } from '@modules/animations/data/animations.seed.js';
+import type { AnimationItem } from '@modules/animations/types/animation.types.js';
 
 export interface AnimationRepository {
   findAll(): Promise<AnimationItem[]>;

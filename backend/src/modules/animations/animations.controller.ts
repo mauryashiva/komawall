@@ -13,7 +13,7 @@ import {
   UseInterceptors,
 } from '@nestjs/common';
 import { FileFieldsInterceptor } from '@nestjs/platform-express';
-import { AnimationsService } from '@modules/animations/animations.service';
+import { AnimationsService } from '@modules/animations/animations.service.js';
 import {
   type ListAnimationsQuery,
   ListAnimationsQuerySchema,
@@ -24,8 +24,8 @@ import {
   UploadAnimationBodySchema,
   type UploadSignatureBody,
   UploadSignatureBodySchema,
-} from '@modules/animations/schemas/animation.schemas';
-import type { UploadedMediaFile } from '@modules/storage/storage.types';
+} from '@modules/animations/schemas/animation.schemas.js';
+import type { UploadedMediaFile } from '@modules/storage/storage.types.js';
 
 @Controller('animations')
 export class AnimationsController {

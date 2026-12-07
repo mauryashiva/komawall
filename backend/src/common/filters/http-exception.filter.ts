@@ -7,7 +7,7 @@ import {
   Logger,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
-import { getEnvConfig } from '@config/env.config';
+import { getEnvConfig } from '@config/env.config.js';
 
 interface ErrorEnvelope {
   success: false;

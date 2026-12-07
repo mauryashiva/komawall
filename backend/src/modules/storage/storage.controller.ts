@@ -9,12 +9,12 @@ import {
   Res,
 } from '@nestjs/common';
 import type { Response } from 'express';
-import { getEnvConfig } from '@config/env.config';
+import { getEnvConfig } from '@config/env.config.js';
 import {
   STORAGE_PROVIDER_TOKEN,
   type StorageFolder,
   type StorageProvider,
-} from '@modules/storage/storage.types';
+} from '@modules/storage/storage.types.js';
 
 const SAFE_FILENAME_RE = /^[a-z0-9._-]+$/i;
 

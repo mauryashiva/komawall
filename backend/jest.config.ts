@@ -1,23 +1,27 @@
 import type { Config } from 'jest';
-import { pathsToModuleNameMapper } from 'ts-jest';
+import { createDefaultEsmPreset, pathsToModuleNameMapper } from 'ts-jest';
 import ts from 'typescript';
 
-// Path aliases (e.g. the ones added by `nest g library`) live in tsconfig.json,
-// so they are read from there instead of being duplicated here.
 const { config: tsconfig } = ts.readConfigFile(
   './tsconfig.json',
-  ts.sys.readFile,
+  (filePath) => ts.sys.readFile(filePath),
 );
 const paths = tsconfig?.compilerOptions?.paths ?? {};
+const esmPreset = createDefaultEsmPreset();
 
 const config: Config = {
+  ...esmPreset,
   moduleFileExtensions: ['js', 'json', 'ts'],
   rootDir: '.',
   testRegex: '.*\\.spec\\.ts$',
-  transform: {
-    '^.+\\.(t|j)s$': 'ts-jest',
+  moduleNameMapper: {
+    '^@/(.*)\\.js$': '<rootDir>/src/$1',
+    '^@common/(.*)\\.js$': '<rootDir>/src/common/$1',
+    '^@config/(.*)\\.js$': '<rootDir>/src/config/$1',
+    '^@modules/(.*)\\.js$': '<rootDir>/src/modules/$1',
+    '^(\\.{1,2}/.*)\\.js$': '$1',
+    ...pathsToModuleNameMapper(paths, { prefix: '<rootDir>/', useESM: true }),
   },
-  moduleNameMapper: pathsToModuleNameMapper(paths, { prefix: '<rootDir>/' }),
   collectCoverageFrom: [
     'src/**/*.(t|j)s',
     'libs/**/*.(t|j)s',

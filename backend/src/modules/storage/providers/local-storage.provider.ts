@@ -1,14 +1,14 @@
 import { randomBytes } from 'node:crypto';
 import { mkdir, unlink, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
-import { getEnvConfig } from '@config/env.config';
+import { getEnvConfig } from '@config/env.config.js';
 import {
   resolveSafeExtension,
   type StorageFolder,
   type StorageProvider,
   type StoredAssetResult,
   type UploadAssetInput,
-} from '@modules/storage/storage.types';
+} from '@modules/storage/storage.types.js';
 
 /**
  * Local disk storage adapter for $0 local development.

@@ -1,4 +1,4 @@
-import { getEnvConfig } from '@config/env.config';
+import { getEnvConfig } from '@config/env.config.js';
 
 describe('getEnvConfig', () => {
   const originalEnv = { ...process.env };

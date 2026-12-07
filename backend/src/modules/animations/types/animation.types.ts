@@ -1,4 +1,4 @@
-import type { StorageProviderName } from '@modules/storage/storage.types';
+import type { StorageProviderName } from '@modules/storage/storage.types.js';
 
 export type AnimationCategory =
   | 'anime-movies'

@@ -25,5 +25,8 @@
     "skipLibCheck": true,
     "strict": true,
     "strictPropertyInitialization": false
+  },
+  "tsc-alias": {
+    "resolveFullPaths": true
   }
 }
