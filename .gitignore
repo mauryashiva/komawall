@@ -29,4 +29,5 @@ tmp/
 
 # Local uploaded media & runtime catalog
 backend/uploads/
+backend/public/
 

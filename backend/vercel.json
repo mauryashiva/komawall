@@ -1,7 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
-  "buildCommand": "pnpm run build",
+  "buildCommand": "pnpm run build && node --input-type=module -e \"import { mkdirSync } from 'node:fs'; mkdirSync('public', { recursive: true })\"",
+  "outputDirectory": "public",
   "functions": {
     "api/index.ts": {
       "includeFiles": "dist/**"
