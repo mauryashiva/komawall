@@ -1,0 +1,18 @@
+{
+  "name": "komawall-workspace",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KomaWall - Anime & Animation Movie Live Wallpapers (Next.js + NestJS + CLI)",
+  "scripts": {
+    "build:backend": "pnpm --dir backend run build",
+    "build:frontend": "pnpm --dir frontend run build",
+    "build:cli": "pnpm --dir cli run build",
+    "build:all": "pnpm run build:backend && pnpm run build:frontend && pnpm run build:cli",
+    "dev:backend": "pnpm --dir backend run start:dev",
+    "dev:frontend": "pnpm --dir frontend run dev",
+    "test:backend": "pnpm --dir backend test",
+    "test:cli": "pnpm --dir cli test",
+    "lint:backend": "pnpm --dir backend run lint",
+    "lint:frontend": "pnpm --dir frontend run lint"
+  }
+}
