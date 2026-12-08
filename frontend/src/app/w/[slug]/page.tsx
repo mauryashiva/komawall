@@ -2,12 +2,7 @@ import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SceneDetailClient } from '@components/animations/SceneDetailClient';
-import { FALLBACK_ANIMATIONS } from '@lib/animations-fallback';
 import { fetchAnimationBySlug } from '@lib/api';
-
-export function generateStaticParams() {
-  return FALLBACK_ANIMATIONS.map((item) => ({ slug: item.slug }));
-}
 
 export async function generateMetadata({
   params,

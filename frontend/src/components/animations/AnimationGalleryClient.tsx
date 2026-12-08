@@ -232,7 +232,7 @@ export function AnimationGalleryClient({
               </div>
             </div>
 
-            {featuredSample && (
+            {featuredSample ? (
               <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#06070b]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-24px_rgba(0,0,0,0.9)]">
                 <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.025] px-4 py-2.5">
                   <div className="flex items-center gap-2">
@@ -279,6 +279,32 @@ export function AnimationGalleryClient({
                     >
                       All options →
                     </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#06070b]/95 p-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.08)]">
+                <div className="mb-3 flex items-center justify-between text-[11px] text-zinc-400">
+                  <span className="flex items-center gap-1.5 font-medium text-zinc-200">
+                    <Terminal className="h-3.5 w-3.5 text-[#efff4f]" />
+                    3-Step Desktop Workflow
+                  </span>
+                  <span className="font-mono text-[10px] text-zinc-500">
+                    NO NODE.JS
+                  </span>
+                </div>
+                <div className="space-y-2 text-xs text-zinc-300">
+                  <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.025] px-3 py-2">
+                    <span>1. Upload any MP4 / WebM loop</span>
+                    <span className="font-mono text-[10px] text-cyan-300">Cloud CDN</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.025] px-3 py-2">
+                    <span>2. Copy generated Windows CMD</span>
+                    <span className="font-mono text-[10px] text-[#efff4f]">1-Click</span>
+                  </div>
+                  <div className="flex items-center justify-between rounded-xl border border-white/[0.06] bg-white/[0.025] px-3 py-2">
+                    <span>3. Paste into Win + R &amp; press Enter</span>
+                    <span className="font-mono text-[10px] text-emerald-300">Live PC</span>
                   </div>
                 </div>
               </div>
@@ -339,24 +365,42 @@ export function AnimationGalleryClient({
         </section>
 
         {filtered.length === 0 ? (
-          <div className="mt-10 rounded-3xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-20 text-center">
-            <p className="text-sm font-medium text-zinc-200">
-              No animated scenes match &ldquo;{query}&rdquo;.
-            </p>
-            <p className="mt-1 text-xs text-zinc-500">
-              Try another keyword or reset category filters.
-            </p>
-            <button
-              type="button"
-              onClick={() => {
-                setQuery('');
-                setCategory('all');
-              }}
-              className="mt-4 rounded-xl border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white transition hover:bg-white/[0.15]"
-            >
-              Reset filters
-            </button>
-          </div>
+          items.length === 0 ? (
+            <div className="mt-10 rounded-3xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-20 text-center">
+              <p className="text-sm font-medium text-zinc-100">
+                No uploaded video wallpapers yet.
+              </p>
+              <p className="mt-1 text-xs text-zinc-500">
+                Upload an .mp4 or .webm clip to publish your first live desktop scene.
+              </p>
+              <Link
+                href="/upload"
+                className="mt-5 inline-flex items-center gap-1.5 rounded-xl bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-[#efff4f]"
+              >
+                <Plus className="h-3.5 w-3.5" />
+                <span>Upload Your First Video</span>
+              </Link>
+            </div>
+          ) : (
+            <div className="mt-10 rounded-3xl border border-dashed border-white/15 bg-white/[0.02] px-6 py-20 text-center">
+              <p className="text-sm font-medium text-zinc-200">
+                No uploaded scenes match {query ? `"${query}"` : 'this filter'}.
+              </p>
+              <p className="mt-1 text-xs text-zinc-500">
+                Try another keyword or reset category filters.
+              </p>
+              <button
+                type="button"
+                onClick={() => {
+                  setQuery('');
+                  setCategory('all');
+                }}
+                className="mt-4 rounded-xl border border-white/15 bg-white/[0.08] px-4 py-2 text-xs font-medium text-white transition hover:bg-white/[0.15]"
+              >
+                Reset filters
+              </button>
+            </div>
+          )
         ) : (
           <section
             aria-label="Animated scenes and live wallpaper gallery"

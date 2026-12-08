@@ -96,18 +96,39 @@ describe('AnimationsService', () => {
     service = moduleRef.get(AnimationsService);
   });
 
-  it('lists seeded anime animations and supports search + category filters', async () => {
-    const all = await service.list({ sort: 'popular', limit: 24 });
-    expect(all.length).toBeGreaterThanOrEqual(8);
+  it('starts with an empty catalog and supports search + category filters after uploads', async () => {
+    const initial = await service.list({ sort: 'popular', limit: 24 });
+    expect(initial).toEqual([]);
+
+    const fakeVideo: UploadedMediaFile = {
+      originalname: 'sakura-rain.mp4',
+      mimetype: 'video/mp4',
+      size: 1024,
+      buffer: Buffer.from('fake-mp4-bytes'),
+    };
+
+    const uploaded = await service.uploadVideoScene(
+      {
+        title: 'Custom Rain Loop',
+        seriesMood: 'Night City',
+        description: 'Looping rain over dark rooftops.',
+        category: 'cyberpunk-anime',
+        tags: ['rain', 'night'],
+        width: 1920,
+        height: 1080,
+        fps: 60,
+      },
+      { video: [fakeVideo] },
+    );
 
     const filtered = await service.list({
-      q: 'sakura',
-      category: 'anime-movies',
-      sort: 'popular',
+      q: 'rain',
+      category: 'cyberpunk-anime',
+      sort: 'newest',
       limit: 24,
     });
     expect(filtered.length).toBe(1);
-    expect(filtered[0].slug).toBe('sakura-twilight-express');
+    expect(filtered[0].slug).toBe(uploaded.slug);
     expect(filtered[0].cmdCommand).toContain('komawall set ');
   });
 
@@ -172,30 +193,67 @@ describe('AnimationsService', () => {
   });
 
   it('returns CLI manifest and increments views/applies cleanly', async () => {
-    const before = await service.getBySlug('cyber-neo-tokyo-rain');
-    const afterApply = await service.recordApply('cyber-neo-tokyo-rain');
+    const fakeVideo: UploadedMediaFile = {
+      originalname: 'night-drive.mp4',
+      mimetype: 'video/mp4',
+      size: 1024,
+      buffer: Buffer.from('fake-mp4-bytes'),
+    };
+
+    const created = await service.uploadVideoScene(
+      {
+        title: 'Night Drive Loop',
+        seriesMood: 'Midnight',
+        description: 'Seamless highway loop.',
+        category: 'cyberpunk-anime',
+        tags: ['drive', 'night'],
+        width: 1920,
+        height: 1080,
+        fps: 60,
+      },
+      { video: [fakeVideo] },
+    );
+
+    const before = await service.getBySlug(created.slug);
+    const afterApply = await service.recordApply(created.slug);
     expect(afterApply.applies).toBe(before.applies + 1);
 
-    const manifest = await service.getCliManifest('cyber-neo-tokyo-rain');
-    expect(manifest.staticWallpaperUrl).toContain(
-      '/api/v1/animations/cyber-neo-tokyo-rain/wallpaper.png',
-    );
-    expect(manifest.liveSceneUrl).toContain(
-      '/api/v1/animations/cyber-neo-tokyo-rain/live.html',
-    );
+    const manifest = await service.getCliManifest(created.slug);
+    expect(manifest.videoUrl).toContain('res.cloudinary.com');
+    expect(manifest.liveSceneUrl).toBe(created.videoUrl);
   });
 
-  it('generates a valid PNG signature and standalone live HTML', async () => {
-    const png = await service.getWallpaperPng('sakura-twilight-express');
+  it('generates a valid PNG signature, live HTML, and PowerShell script for uploaded scenes', async () => {
+    const fakeVideo: UploadedMediaFile = {
+      originalname: 'sunset-sky.mp4',
+      mimetype: 'video/mp4',
+      size: 1024,
+      buffer: Buffer.from('fake-mp4-bytes'),
+    };
+
+    const created = await service.uploadVideoScene(
+      {
+        title: 'Sunset Sky Loop',
+        seriesMood: 'Horizon',
+        description: 'Warm clouds at dusk.',
+        category: 'anime-movies',
+        tags: ['sunset', 'sky'],
+        width: 1920,
+        height: 1080,
+        fps: 60,
+      },
+      { video: [fakeVideo] },
+    );
+
+    const png = await service.getWallpaperPng(created.slug);
     expect(png.subarray(0, 8)).toEqual(
       Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]),
     );
 
-    const html = await service.getLiveHtml('sakura-twilight-express');
+    const html = await service.getLiveHtml(created.slug);
     expect(html).toContain('<canvas id="scene"></canvas>');
-    expect(html).toContain('sakura-twilight');
 
-    const ps1 = await service.getWindowsApplyScript('sakura-twilight-express');
+    const ps1 = await service.getWindowsApplyScript(created.slug);
     expect(ps1).toContain('KomaWallWin32');
     expect(ps1).toContain('rocksdanister.LivelyWallpaper');
   });
@@ -275,9 +333,15 @@ describe('AnimationsService', () => {
     expect(list[0].mediaKind).toBe('video');
   });
 
-  it('throws NotFoundException for unknown slugs', async () => {
+  it('throws NotFoundException for unknown and removed showcase slugs', async () => {
     await expect(service.getBySlug('missing-slug')).rejects.toThrow(
       NotFoundException,
     );
+    await expect(
+      service.getBySlug('sakura-twilight-express'),
+    ).rejects.toThrow(NotFoundException);
+    await expect(
+      service.getBySlug('emerald-wind-sanctuary'),
+    ).rejects.toThrow(NotFoundException);
   });
 });

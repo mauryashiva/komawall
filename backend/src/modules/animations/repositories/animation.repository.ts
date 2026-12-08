@@ -33,7 +33,7 @@ function resolveCatalogDirectory(localUploadDir: string): string {
 }
 
 /**
- * Repository backing both built-in seed animations and user-uploaded scenes.
+ * Repository backing user-uploaded and cloud-synced wallpaper scenes.
  * Persists custom uploaded metadata to `<LOCAL_UPLOAD_DIR>/catalog.json` when not running under test.
  */
 @Injectable()
@@ -70,7 +70,9 @@ export class InMemoryAnimationRepository implements AnimationRepository {
     try {
       const raw = readFileSync(this.persistPath, 'utf8');
       const parsed = JSON.parse(raw) as AnimationItem[];
-      return Array.isArray(parsed) ? parsed : [];
+      return Array.isArray(parsed)
+        ? parsed.filter((item) => item && item.storageProvider !== 'builtin')
+        : [];
     } catch {
       return [];
     }

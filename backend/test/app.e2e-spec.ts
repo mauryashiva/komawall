@@ -48,19 +48,42 @@ describe('KomaWall API (e2e)', () => {
 
     expect(res.body.success).toBe(true);
     expect(Array.isArray(res.body.data)).toBe(true);
-    expect(res.body.data.length).toBeGreaterThan(0);
 
     await request(app.getHttpServer())
       .get('/api/v1/animations?category=invalid-cat')
       .expect(400);
   });
 
-  it('GET /api/v1/animations/:slug/cli returns CLI manifest', async () => {
-    const res = await request(app.getHttpServer())
-      .get('/api/v1/animations/sakura-twilight-express/cli')
+  it('POST /api/v1/animations/upload creates scene, serves CLI manifest, and deletes cleanly', async () => {
+    const uploadRes = await request(app.getHttpServer())
+      .post('/api/v1/animations/upload')
+      .field('title', 'E2E Video Wall')
+      .field('seriesMood', 'Studio Loop')
+      .field('description', 'End to end test wallpaper upload')
+      .field('category', 'anime-movies')
+      .field('tags', 'e2e,video')
+      .attach('video', Buffer.from('fake-mp4-stream'), {
+        filename: 'e2e-wall.mp4',
+        contentType: 'video/mp4',
+      })
+      .expect(201);
+
+    const slug = uploadRes.body.data.slug as string;
+    expect(slug).toContain('e2e-video-wall');
+
+    const cliRes = await request(app.getHttpServer())
+      .get(`/api/v1/animations/${slug}/cli`)
       .expect(200);
 
-    expect(res.body.success).toBe(true);
-    expect(res.body.data.slug).toBe('sakura-twilight-express');
+    expect(cliRes.body.success).toBe(true);
+    expect(cliRes.body.data.slug).toBe(slug);
+
+    await request(app.getHttpServer())
+      .delete(`/api/v1/animations/${slug}`)
+      .expect(200);
+
+    await request(app.getHttpServer())
+      .get('/api/v1/animations/sakura-twilight-express/cli')
+      .expect(404);
   });
 });
