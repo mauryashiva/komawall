@@ -10,9 +10,12 @@ import {
   Film,
   ImagePlus,
   Loader2,
+  Sparkles,
+  Terminal,
   Upload,
   X,
 } from 'lucide-react';
+import { CopyButton } from '@components/ui/CopyButton';
 import { FRONTEND_CONFIG } from '@lib/config';
 import {
   CATEGORY_LABELS,
@@ -388,70 +391,101 @@ export function UploadSceneClient() {
   };
 
   return (
-    <div className="min-h-screen bg-[#06070c] text-zinc-100">
-      <header className="border-b border-white/10 bg-[#06070c]/85 backdrop-blur-xl">
-        <div className="mx-auto flex max-w-4xl items-center justify-between px-4 py-3.5 sm:px-6">
+    <div className="relative min-h-screen bg-[#050508] text-zinc-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed inset-x-0 top-0 h-[440px] bg-studio-dots opacity-40 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none fixed left-1/2 top-0 h-72 w-[580px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#efff4f]/[0.06] blur-[120px]"
+      />
+
+      <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-[#050508]/80 backdrop-blur-2xl">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link
             href="/"
-            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-300 transition hover:text-white"
+            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:bg-white/[0.08] hover:text-white"
           >
-            <ArrowLeft className="h-4 w-4" />
-            <span>Back to KomaWall Gallery</span>
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Gallery</span>
           </Link>
 
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-zinc-300">
+          <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3 py-1 font-mono text-[11px] font-medium text-zinc-300">
             <Cloud className="h-3.5 w-3.5 text-cyan-400" />
-            <span>Storage: {providerName}</span>
+            <span>Storage: {providerName.toUpperCase()}</span>
           </span>
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-8 sm:px-6">
-        <div className="mb-6">
-          <h1 className="text-2xl font-semibold text-white sm:text-3xl">
-            Upload Anime Character Animation
+      <main className="relative mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:py-10">
+        <div className="mb-7 max-w-2xl">
+          <div className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[11px] font-medium text-zinc-300">
+            <Sparkles className="h-3 w-3 text-[#efff4f]" />
+            <span>Creator Studio · Any Video Loop</span>
+          </div>
+          <h1 className="mt-3 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            Publish a live desktop wallpaper.
           </h1>
-          <p className="mt-1.5 text-sm text-zinc-400">
-            Add your own{' '}
-            <code className="rounded bg-white/10 px-1.5 py-0.5 text-zinc-200">
+          <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+            Upload any{' '}
+            <code className="rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-zinc-200">
               .mp4
             </code>{' '}
             or{' '}
-            <code className="rounded bg-white/10 px-1.5 py-0.5 text-zinc-200">
+            <code className="rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs text-zinc-200">
               .webm
             </code>{' '}
-            loop (up to {maxSizeMb} MB).{' '}
+            video — anime, cinema, gaming, or 3D renders — up to {maxSizeMb} MB.{' '}
             {providerName === 'cloudinary'
-              ? 'Uploads go directly from your browser to Cloudinary CDN.'
+              ? 'Uploaded directly from your browser to Cloudinary CDN.'
               : `Stored cleanly via ${providerName}.`}
           </p>
         </div>
 
         {uploadedItem ? (
-          <div className="rounded-3xl border border-emerald-400/25 bg-emerald-500/10 p-6">
-            <div className="flex items-start gap-3">
-              <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-400" />
+          <div className="studio-panel animate-fade-up rounded-3xl border border-[#efff4f]/30 p-6 sm:p-8">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl border border-[#efff4f]/35 bg-[#efff4f]/15 text-[#efff4f]">
+                <CheckCircle2 className="h-5 w-5" />
+              </div>
               <div className="min-w-0 flex-1">
-                <h2 className="text-lg font-semibold text-white">
-                  {uploadedItem.title} is live!
+                <span className="font-mono text-[11px] uppercase tracking-wider text-[#efff4f]">
+                  Published · {uploadedItem.storageProvider}
+                </span>
+                <h2 className="mt-1 text-2xl font-semibold tracking-tight text-white">
+                  {uploadedItem.title} is live
                 </h2>
-                <p className="mt-1 text-xs text-zinc-300">
-                  Stored via <strong>{uploadedItem.storageProvider}</strong>. Run
-                  this command in any Windows CMD (no Node.js required):
+                <p className="mt-1.5 text-xs text-zinc-400">
+                  Run this command in Windows CMD on any laptop or PC (no Node.js needed):
                 </p>
-                <pre className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-black/70 px-3.5 py-2.5 font-mono text-xs text-emerald-300">
-                  {uploadedItem.winCommand ?? uploadedItem.cmdCommand}
-                </pre>
-                <div className="mt-4 flex flex-wrap gap-3">
+
+                <div className="mt-4 rounded-2xl border border-[#efff4f]/25 bg-black/75 p-3.5">
+                  <div className="mb-2 flex items-center justify-between gap-2">
+                    <span className="flex items-center gap-1.5 text-xs font-medium text-zinc-200">
+                      <Terminal className="h-3.5 w-3.5 text-[#efff4f]" />
+                      Windows CMD Command
+                    </span>
+                    <CopyButton
+                      text={uploadedItem.winCommand ?? uploadedItem.cmdCommand ?? ''}
+                      label="Copy CMD"
+                    />
+                  </div>
+                  <pre className="overflow-x-auto rounded-xl border border-white/[0.06] bg-black px-3.5 py-2.5 font-mono text-xs text-[#efff4f]">
+                    {uploadedItem.winCommand ?? uploadedItem.cmdCommand}
+                  </pre>
+                </div>
+
+                <div className="mt-5 flex flex-wrap gap-3">
                   <Link
                     href={`/w/${uploadedItem.slug}`}
-                    className="rounded-xl bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-zinc-200"
+                    className="rounded-xl bg-white px-4 py-2 text-xs font-semibold text-zinc-950 transition hover:bg-[#efff4f]"
                   >
                     Open Scene Stage
                   </Link>
                   <Link
                     href="/"
-                    className="rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-white transition hover:bg-white/20"
+                    className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-2 text-xs font-medium text-white transition hover:border-white/25 hover:bg-white/[0.12]"
                   >
                     View in Gallery
                   </Link>
@@ -465,7 +499,7 @@ export function UploadSceneClient() {
                       setVideoFile(null);
                       setThumbnailFile(null);
                     }}
-                    className="rounded-xl border border-white/15 bg-white/10 px-4 py-2 text-xs font-medium text-white transition hover:bg-white/20"
+                    className="rounded-xl border border-white/12 bg-white/[0.06] px-4 py-2 text-xs font-medium text-zinc-300 transition hover:border-white/25 hover:bg-white/[0.12] hover:text-white"
                   >
                     Upload Another
                   </button>
@@ -476,10 +510,10 @@ export function UploadSceneClient() {
         ) : (
           <form
             onSubmit={(e) => void handleSubmit(e)}
-            className="grid gap-6 rounded-3xl border border-white/10 bg-zinc-950/80 p-6 lg:grid-cols-12"
+            className="studio-panel grid gap-6 rounded-3xl border border-white/[0.09] p-5 sm:p-7 lg:grid-cols-12"
           >
             <div className="space-y-4 lg:col-span-5">
-              <label className="block cursor-pointer rounded-2xl border border-dashed border-white/20 bg-white/[0.02] p-4 text-center transition hover:border-white/40 hover:bg-white/[0.04]">
+              <label className="group block cursor-pointer rounded-2xl border border-dashed border-white/20 bg-black/40 p-4 text-center transition hover:border-[#efff4f]/45 hover:bg-white/[0.03]">
                 <input
                   type="file"
                   accept="video/mp4,video/webm"
@@ -487,42 +521,46 @@ export function UploadSceneClient() {
                   className="hidden"
                 />
                 {previewUrl ? (
-                  <div className="space-y-2">
-                    <video
-                      ref={previewVideoRef}
-                      src={previewUrl}
-                      muted
-                      loop
-                      autoPlay
-                      playsInline
-                      className="aspect-video w-full rounded-xl object-cover"
-                    />
+                  <div className="space-y-2.5">
+                    <div className="overflow-hidden rounded-xl border border-white/10 bg-black">
+                      <video
+                        ref={previewVideoRef}
+                        src={previewUrl}
+                        muted
+                        loop
+                        autoPlay
+                        playsInline
+                        className="aspect-video w-full object-cover"
+                      />
+                    </div>
                     {videoFile && (
-                      <p className="truncate text-[11px] text-zinc-400">
+                      <p className="truncate font-mono text-[11px] text-zinc-400">
                         {videoFile.name} · {formatMb(videoFile.size)}
                       </p>
                     )}
                   </div>
                 ) : (
-                  <div className="flex flex-col items-center py-8">
-                    <Film className="h-8 w-8 text-rose-400" />
-                    <span className="mt-2 text-xs font-semibold text-white">
-                      Choose Anime Video (.mp4 / .webm)
+                  <div className="flex flex-col items-center py-10">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/12 bg-white/[0.04] transition group-hover:border-[#efff4f]/40 group-hover:bg-[#efff4f]/10">
+                      <Film className="h-6 w-6 text-[#efff4f]" />
+                    </div>
+                    <span className="mt-3 text-xs font-semibold text-white">
+                      Select Video File (.mp4 / .webm)
                     </span>
                     <span className="mt-1 text-[11px] text-zinc-500">
-                      Max {maxSizeMb} MB · Plays on hover &amp; --live
+                      Max {maxSizeMb} MB · Auto-loops on hover &amp; desktop
                     </span>
                   </div>
                 )}
               </label>
 
-              <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs transition hover:border-white/25">
-                <span className="flex items-center gap-2 text-zinc-300">
-                  <ImagePlus className="h-4 w-4 text-cyan-400" />
+              <label className="flex cursor-pointer items-center justify-between rounded-2xl border border-white/[0.09] bg-black/40 px-4 py-3 text-xs transition hover:border-white/25 hover:bg-white/[0.03]">
+                <span className="flex min-w-0 items-center gap-2.5 text-zinc-300">
+                  <ImagePlus className="h-4 w-4 shrink-0 text-cyan-400" />
                   <span className="truncate">
                     {thumbnailFile
                       ? `${thumbnailFile.name} (${formatMb(thumbnailFile.size)})`
-                      : 'Optional Poster Frame (.png / .jpg)'}
+                      : 'Optional Poster Image (.png / .jpg)'}
                   </span>
                 </span>
                 <input
@@ -546,22 +584,22 @@ export function UploadSceneClient() {
                   required
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. Ubuyashiki Mansion Explosion"
-                  className="w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+                  placeholder="e.g. Midnight Rain Rooftop Loop"
+                  className="w-full rounded-xl border border-white/[0.09] bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 transition focus:border-white/30 focus:outline-none"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
                   <label className="mb-1.5 block text-xs font-medium text-zinc-300">
-                    Anime / Movie Name
+                    Source / Series / Mood
                   </label>
                   <input
                     type="text"
                     value={seriesMood}
                     onChange={(e) => setSeriesMood(e.target.value)}
-                    placeholder="e.g. Demon Slayer"
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+                    placeholder="e.g. Anime, Cyberpunk, Ambient"
+                    className="w-full rounded-xl border border-white/[0.09] bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 transition focus:border-white/30 focus:outline-none"
                   />
                 </div>
 
@@ -574,7 +612,7 @@ export function UploadSceneClient() {
                     onChange={(e) =>
                       setCategory(e.target.value as AnimationCategory)
                     }
-                    className="w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2 text-sm text-white focus:border-white/30 focus:outline-none"
+                    className="w-full rounded-xl border border-white/[0.09] bg-[#090a0f] px-3.5 py-2.5 text-sm text-white transition focus:border-white/30 focus:outline-none"
                   >
                     {CATEGORY_OPTIONS.map((cat) => (
                       <option key={cat} value={cat}>
@@ -593,7 +631,7 @@ export function UploadSceneClient() {
                   type="text"
                   value={tags}
                   onChange={(e) => setTags(e.target.value)}
-                  className="w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2 text-sm text-white focus:border-white/30 focus:outline-none"
+                  className="w-full rounded-xl border border-white/[0.09] bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 transition focus:border-white/30 focus:outline-none"
                 />
               </div>
 
@@ -605,18 +643,18 @@ export function UploadSceneClient() {
                   rows={3}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  placeholder="Describe the character animation loop..."
-                  className="w-full rounded-xl border border-white/10 bg-black/60 px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 focus:border-white/30 focus:outline-none"
+                  placeholder="Describe the motion loop, lighting, or scene atmosphere..."
+                  className="w-full rounded-xl border border-white/[0.09] bg-black/60 px-3.5 py-2.5 text-sm text-white placeholder:text-zinc-500 transition focus:border-white/30 focus:outline-none"
                 />
               </div>
 
               {progress && (
-                <div className="space-y-2 rounded-2xl border border-white/15 bg-black/70 p-3.5">
+                <div className="space-y-2 rounded-2xl border border-[#efff4f]/25 bg-black/75 p-4">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-medium text-zinc-200">
+                    <span className="font-medium text-white">
                       {progress.phase === 'transferring'
                         ? `Uploading video... ${progress.percent}%`
-                        : `Registering scene...`}
+                        : `Finalizing scene registration...`}
                     </span>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-[11px] text-zinc-400">
@@ -627,7 +665,7 @@ export function UploadSceneClient() {
                         type="button"
                         onClick={handleCancelUpload}
                         aria-label="Cancel upload"
-                        className="rounded-md border border-white/15 px-1.5 py-0.5 text-[10px] text-zinc-300 hover:bg-white/10"
+                        className="rounded-lg border border-white/15 bg-white/[0.05] p-1 text-zinc-300 transition hover:bg-white/15 hover:text-white"
                       >
                         <X className="h-3 w-3" />
                       </button>
@@ -639,7 +677,7 @@ export function UploadSceneClient() {
                       className={`h-full rounded-full transition-all duration-150 ${
                         progress.phase === 'processing'
                           ? 'animate-pulse bg-cyan-400'
-                          : 'bg-emerald-400'
+                          : 'bg-[#efff4f]'
                       }`}
                     />
                   </div>
@@ -647,7 +685,7 @@ export function UploadSceneClient() {
               )}
 
               {error && (
-                <p className="rounded-xl border border-rose-500/30 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-300">
+                <p className="rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300">
                   {error}
                 </p>
               )}
@@ -655,7 +693,7 @@ export function UploadSceneClient() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-semibold text-zinc-950 transition hover:bg-zinc-200 disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-white px-4 py-3 text-sm font-semibold text-zinc-950 shadow-lg shadow-white/5 transition hover:bg-[#efff4f] active:scale-[0.99] disabled:opacity-60"
               >
                 {submitting && progress ? (
                   <>
@@ -669,7 +707,7 @@ export function UploadSceneClient() {
                 ) : (
                   <>
                     <Upload className="h-4 w-4" />
-                    <span>Upload &amp; Publish Scene</span>
+                    <span>Publish Live Wallpaper</span>
                   </>
                 )}
               </button>

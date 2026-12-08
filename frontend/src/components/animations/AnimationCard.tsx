@@ -2,7 +2,7 @@
 
 import { useState, type MouseEvent } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Sparkles, Terminal } from 'lucide-react';
+import { ArrowUpRight, Film, Sparkles, Terminal } from 'lucide-react';
 import { ScenePreviewMedia } from '@components/animations/ScenePreviewMedia';
 import type { AnimationItem } from '@/types/animation';
 
@@ -25,8 +25,8 @@ export function AnimationCard({ item, onSelectCommand }: AnimationCardProps) {
     });
   };
 
-  const rotateY = hovered ? (pointer.x - 0.5) * 8 : 0;
-  const rotateX = hovered ? (0.5 - pointer.y) * 6 : 0;
+  const rotateY = hovered ? (pointer.x - 0.5) * 7 : 0;
+  const rotateX = hovered ? (0.5 - pointer.y) * 5.5 : 0;
 
   return (
     <article
@@ -37,13 +37,13 @@ export function AnimationCard({ item, onSelectCommand }: AnimationCardProps) {
       }}
       onMouseMove={handleMouseMove}
       style={{
-        transform: `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${hovered ? 1.015 : 1})`,
+        transform: `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${hovered ? 1.014 : 1})`,
       }}
-      className="group relative overflow-hidden rounded-2xl border border-white/10 bg-zinc-950/80 shadow-lg shadow-black/40 transition-[transform,border-color,box-shadow] duration-300 ease-out hover:border-white/25 hover:shadow-2xl"
+      className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0b10] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_40px_-24px_rgba(0,0,0,0.85)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/25 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_60px_-22px_rgba(0,0,0,0.95)]"
     >
       <Link
         href={`/w/${item.slug}`}
-        className="relative block aspect-[16/10] w-full overflow-hidden bg-zinc-900"
+        className="relative block aspect-[16/10] w-full overflow-hidden bg-[#0e1017]"
       >
         <ScenePreviewMedia
           item={item}
@@ -56,40 +56,57 @@ export function AnimationCard({ item, onSelectCommand }: AnimationCardProps) {
           aria-hidden="true"
           style={{
             background: hovered
-              ? `radial-gradient(280px circle at ${pointer.x * 100}% ${pointer.y * 100}%, rgba(255,255,255,0.16), transparent 60%)`
+              ? `radial-gradient(300px circle at ${pointer.x * 100}% ${pointer.y * 100}%, rgba(239,255,79,0.13), transparent 60%)`
               : 'none',
           }}
           className="pointer-events-none absolute inset-0 transition-opacity duration-300"
         />
 
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-zinc-950 via-zinc-950/45 to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0a0b10] via-[#0a0b10]/55 to-transparent" />
 
-        <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 text-[11px] font-medium text-zinc-200 backdrop-blur-md">
+        <div className="absolute left-3 top-3 flex items-center gap-1.5">
+          <span
+            className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-medium tracking-wide backdrop-blur-md transition-colors ${
+              hovered
+                ? 'border-[#efff4f]/35 bg-black/75 text-[#efff4f]'
+                : 'border-white/12 bg-black/60 text-zinc-200'
+            }`}
+          >
             <span
               className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                hovered ? 'animate-pulse bg-emerald-400' : 'bg-zinc-400'
+                hovered ? 'animate-pulse bg-[#efff4f]' : 'bg-zinc-400'
               }`}
             />
-            {hovered ? 'LIVE HOVER' : `${item.resolution.fps} FPS`}
+            {hovered
+              ? 'LIVE MOTION'
+              : item.mediaKind === 'video'
+                ? 'VIDEO LOOP'
+                : `${item.resolution.fps} FPS`}
           </span>
+
+          {item.mediaKind === 'video' && (
+            <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-black/55 px-2 py-1 text-[10px] font-medium text-zinc-300 backdrop-blur-md">
+              <Film className="h-2.5 w-2.5 text-cyan-300" />
+              MP4
+            </span>
+          )}
         </div>
 
-        <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-black/55 text-zinc-200 opacity-0 backdrop-blur-md transition duration-200 group-hover:opacity-100">
+        <span className="absolute right-3 top-3 inline-flex h-8 w-8 translate-y-1 items-center justify-center rounded-full border border-white/15 bg-black/65 text-zinc-100 opacity-0 backdrop-blur-md transition-all duration-200 group-hover:translate-y-0 group-hover:opacity-100 group-hover:border-white/30">
           <ArrowUpRight className="h-4 w-4" />
         </span>
       </Link>
 
-      <div className="flex items-center justify-between gap-3 px-4 py-3.5">
+      <div className="flex items-center justify-between gap-3 border-t border-white/[0.06] bg-[#0a0b10] px-4 py-3.5">
         <div className="min-w-0">
           <Link
             href={`/w/${item.slug}`}
-            className="block truncate text-sm font-semibold text-zinc-100 transition hover:text-white"
+            className="block truncate text-sm font-semibold tracking-tight text-zinc-100 transition hover:text-white"
           >
             {item.title}
           </Link>
-          <p className="mt-0.5 flex items-center gap-1.5 truncate text-xs text-zinc-400">
-            <Sparkles className="h-3 w-3 shrink-0 text-zinc-500" />
+          <p className="mt-1 flex items-center gap-1.5 truncate text-xs text-zinc-400">
+            <Sparkles className="h-3 w-3 shrink-0 text-zinc-500 transition-colors group-hover:text-[#efff4f]" />
             <span className="truncate">{item.seriesMood}</span>
           </p>
         </div>
@@ -97,9 +114,9 @@ export function AnimationCard({ item, onSelectCommand }: AnimationCardProps) {
         <button
           type="button"
           onClick={() => onSelectCommand(item)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs font-medium text-zinc-100 transition hover:border-white/30 hover:bg-white/15 active:scale-[0.98]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-[#efff4f]/40 hover:bg-[#efff4f]/10 hover:text-[#efff4f] active:scale-[0.97]"
         >
-          <Terminal className="h-3.5 w-3.5 text-emerald-400" />
+          <Terminal className="h-3.5 w-3.5 text-[#efff4f]" />
           <span>CMD</span>
         </button>
       </div>

@@ -13,9 +13,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: 'KomaWall — Anime & Animation Movie Live Wallpapers',
+  title: 'KomaWall — Motion & Video Live Wallpapers for Windows',
   description:
-    'Hover over anime and movie frames to preview 60 FPS motion. Copy one URL and set it on your laptop or PC via CMD.',
+    'Upload any video or browse 60 FPS animated scenes with hover motion preview. Copy one Windows CMD command to set a live desktop wallpaper without Node.js.',
 };
 
 export default function RootLayout({ children }: LayoutProps<'/'>) {
@@ -24,7 +24,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#06070c] text-zinc-100">
+      <body className="min-h-full flex flex-col bg-[#050508] text-zinc-100 selection:bg-[#efff4f]/25 selection:text-white">
         {children}
       </body>
     </html>
