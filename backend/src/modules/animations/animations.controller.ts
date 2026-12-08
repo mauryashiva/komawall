@@ -125,4 +125,15 @@ export class AnimationsController {
       disposition: `inline; filename="${slug}-live.html"`,
     });
   }
+
+  @Get(':slug/win.ps1')
+  async getWindowsScript(
+    @Param('slug', { schema: SlugParamSchema }) slug: string,
+  ): Promise<StreamableFile> {
+    const script = await this.animationsService.getWindowsApplyScript(slug);
+    return new StreamableFile(Buffer.from(script, 'utf8'), {
+      type: 'text/plain; charset=utf-8',
+      disposition: `inline; filename="${slug}-komawall.ps1"`,
+    });
+  }
 }

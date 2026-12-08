@@ -67,26 +67,26 @@ export function CommandModal({ item, onClose }: CommandModalProps) {
         <div className="space-y-4 p-5">
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-xs font-medium text-zinc-300">
+              <span className="flex items-center gap-1.5 text-xs font-medium text-zinc-200">
                 <Terminal className="h-3.5 w-3.5 text-emerald-400" />
-                Moving Live Desktop Mode (requires Lively Wallpaper on Windows)
+                Windows CMD (Any PC · No Node.js Needed · Auto-installs Lively if missing)
               </span>
-              <CopyButton text={commands.live} label="Copy Live CMD" />
+              <CopyButton text={commands.winNoNode} label="Copy CMD" />
             </div>
-            <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/70 px-3.5 py-2.5 font-mono text-xs text-emerald-300">
-              {commands.live}
+            <pre className="overflow-x-auto rounded-xl border border-emerald-400/25 bg-black/80 px-3.5 py-2.5 font-mono text-xs text-emerald-300">
+              {commands.winNoNode}
             </pre>
           </div>
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <span className="text-xs font-medium text-zinc-300">
-                Static Still Wallpaper Only (built-in Windows, no extra app)
+                Developer CLI (if Node.js &amp; KomaWall CLI installed)
               </span>
-              <CopyButton text={commands.globalCmd} label="Copy Static" />
+              <CopyButton text={commands.live} label="Copy Live CLI" />
             </div>
             <pre className="overflow-x-auto rounded-xl border border-white/10 bg-black/70 px-3.5 py-2.5 font-mono text-xs text-cyan-300">
-              {commands.globalCmd}
+              {commands.live}
             </pre>
           </div>
 

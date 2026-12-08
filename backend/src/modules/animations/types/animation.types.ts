@@ -63,7 +63,9 @@ export interface AnimationPublicItem extends Omit<AnimationItem, 'thumbnailUrl'>
   staticWallpaperUrl: string;
   liveSceneUrl: string;
   cliManifestUrl: string;
+  winScriptUrl: string;
   cmdCommand: string;
+  winCommand: string;
 }
 
 export interface CliWallpaperManifest {

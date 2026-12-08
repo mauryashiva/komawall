@@ -57,7 +57,9 @@ export interface AnimationItem {
   staticWallpaperUrl: string;
   liveSceneUrl: string;
   cliManifestUrl: string;
+  winScriptUrl?: string;
   cmdCommand: string;
+  winCommand?: string;
 }
 
 export const CATEGORY_LABELS: Record<AnimationCategory | 'all', string> = {

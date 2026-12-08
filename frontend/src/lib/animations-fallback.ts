@@ -29,6 +29,8 @@ function hydrateSeed(item: SeedBlueprint): AnimationItem {
   const isLocal =
     FRONTEND_CONFIG.appUrl.includes('localhost') ||
     FRONTEND_CONFIG.appUrl.includes('127.0.0.1');
+  const winScriptUrl = `${FRONTEND_CONFIG.appUrl}/api/win/${item.slug}`;
+
   return {
     ...item,
     mediaKind: 'canvas',
@@ -40,9 +42,11 @@ function hydrateSeed(item: SeedBlueprint): AnimationItem {
     staticWallpaperUrl: `${apiBase}/wallpaper.png`,
     liveSceneUrl: `${apiBase}/live.html`,
     cliManifestUrl: `${apiBase}/cli`,
+    winScriptUrl,
     cmdCommand: isLocal
       ? `${FRONTEND_CONFIG.cliPackage} set ${shareUrl}`
       : `npx ${FRONTEND_CONFIG.cliPackage} set ${shareUrl}`,
+    winCommand: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm '${winScriptUrl}' | iex"`,
   };
 }
 

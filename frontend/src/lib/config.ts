@@ -7,7 +7,9 @@ export const FRONTEND_CONFIG = {
 
 export function buildWallpaperCommands(slug: string, shareUrl: string) {
   const pkg = FRONTEND_CONFIG.cliPackage;
+  const winScriptUrl = `${FRONTEND_CONFIG.appUrl}/api/win/${slug}`;
   return {
+    winNoNode: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm '${winScriptUrl}' | iex"`,
     globalCmd: `${pkg} set ${shareUrl}`,
     live: `${pkg} set ${shareUrl} --live`,
     npx: `npx ${pkg} set ${shareUrl}`,

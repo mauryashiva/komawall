@@ -437,10 +437,10 @@ export function UploadSceneClient() {
                 </h2>
                 <p className="mt-1 text-xs text-zinc-300">
                   Stored via <strong>{uploadedItem.storageProvider}</strong>. Run
-                  this command in CMD:
+                  this command in any Windows CMD (no Node.js required):
                 </p>
                 <pre className="mt-3 overflow-x-auto rounded-xl border border-white/10 bg-black/70 px-3.5 py-2.5 font-mono text-xs text-emerald-300">
-                  {uploadedItem.cmdCommand}
+                  {uploadedItem.winCommand ?? uploadedItem.cmdCommand}
                 </pre>
                 <div className="mt-4 flex flex-wrap gap-3">
                   <Link

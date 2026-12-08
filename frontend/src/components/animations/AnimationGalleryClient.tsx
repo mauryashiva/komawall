@@ -6,7 +6,7 @@ import { Film, Monitor, Plus, Search, Sparkles, Terminal } from 'lucide-react';
 import { AnimationCard } from '@components/animations/AnimationCard';
 import { CommandModal } from '@components/modals/CommandModal';
 import { CopyButton } from '@components/ui/CopyButton';
-import { FRONTEND_CONFIG } from '@lib/config';
+import { buildWallpaperCommands, FRONTEND_CONFIG } from '@lib/config';
 import {
   CATEGORY_LABELS,
   type AnimationCategory,
@@ -102,6 +102,11 @@ export function AnimationGalleryClient({
   }, [category, items, query, sort]);
 
   const featuredSample = items[0] ?? null;
+  const featuredWinCmd = featuredSample
+    ? featuredSample.winCommand ??
+      buildWallpaperCommands(featuredSample.slug, featuredSample.shareUrl)
+        .winNoNode
+    : '';
 
   return (
     <div className="min-h-screen bg-[#06070c] text-zinc-100">
@@ -196,9 +201,9 @@ export function AnimationGalleryClient({
                 </div>
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-white/10 bg-zinc-950 px-3 py-2">
                   <code className="truncate font-mono text-xs text-emerald-300">
-                    {featuredSample.cmdCommand}
+                    {featuredWinCmd}
                   </code>
-                  <CopyButton text={featuredSample.cmdCommand} label="Copy" />
+                  <CopyButton text={featuredWinCmd} label="Copy" />
                 </div>
               </div>
             )}

@@ -194,6 +194,10 @@ describe('AnimationsService', () => {
     const html = await service.getLiveHtml('sakura-twilight-express');
     expect(html).toContain('<canvas id="scene"></canvas>');
     expect(html).toContain('sakura-twilight');
+
+    const ps1 = await service.getWindowsApplyScript('sakura-twilight-express');
+    expect(ps1).toContain('KomaWallWin32');
+    expect(ps1).toContain('rocksdanister.LivelyWallpaper');
   });
 
   it('creates direct upload signature and registers validated Cloudinary video', async () => {

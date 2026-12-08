@@ -12,6 +12,7 @@ import {
   generateLiveWallpaperHtml,
   generateWallpaperPng,
 } from '@modules/animations/generators/wallpaper-asset.generator.js';
+import { generateWindowsApplyScript } from '@modules/animations/generators/windows-script.generator.js';
 import {
   ANIMATION_REPOSITORY,
   type AnimationRepository,
@@ -496,6 +497,14 @@ export class AnimationsService implements OnModuleInit {
     return generateLiveWallpaperHtml(item);
   }
 
+  async getWindowsApplyScript(slug: string): Promise<string> {
+    const item = await this.requireBySlug(slug);
+    const publicItem = this.toPublicItem(item);
+    const env = getEnvConfig();
+    const applyTrackUrl = `${env.PUBLIC_API_URL}/api/v1/animations/${publicItem.slug}/apply`;
+    return generateWindowsApplyScript(publicItem, applyTrackUrl);
+  }
+
   private async buildUniqueSlug(title: string): Promise<string> {
     const base =
       title
@@ -535,6 +544,8 @@ export class AnimationsService implements OnModuleInit {
       ? `${env.CLI_PACKAGE_NAME} set ${shareUrl}`
       : `npx ${env.CLI_PACKAGE_NAME} set ${shareUrl}`;
 
+    const winScriptUrl = `${env.PUBLIC_APP_URL}/api/win/${item.slug}`;
+
     return {
       ...item,
       thumbnailUrl: resolvedThumbnail,
@@ -544,7 +555,9 @@ export class AnimationsService implements OnModuleInit {
         : fallbackPngUrl,
       liveSceneUrl: item.videoUrl ?? `${apiBase}/live.html`,
       cliManifestUrl: `${apiBase}/cli`,
+      winScriptUrl,
       cmdCommand: item.mediaKind === 'video' ? `${baseCmd} --live` : baseCmd,
+      winCommand: `powershell -NoProfile -ExecutionPolicy Bypass -Command "irm '${winScriptUrl}' | iex"`,
     };
   }
 }
