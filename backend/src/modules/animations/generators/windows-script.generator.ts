@@ -95,6 +95,16 @@ public class KomaWallWin32 {
   [void][KomaWallWin32]::SystemParametersInfo(20, 0, $staticPath, 3)
 
   function Find-LivelyCli {
+    $runningProc = Get-Process -Name 'Lively' -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($runningProc -and $runningProc.Path -and (Test-Path $runningProc.Path)) {
+      $procDir = Split-Path $runningProc.Path
+      $siblingCu = Join-Path $procDir 'livelycu.exe'
+      if (Test-Path $siblingCu) {
+        return @{ Cli = $siblingCu; App = $runningProc.Path; IsCu = $true; AppxId = $null }
+      }
+      return @{ Cli = $runningProc.Path; App = $runningProc.Path; IsCu = $false; AppxId = $null }
+    }
+
     $cuCmd = Get-Command 'livelycu.exe' -ErrorAction SilentlyContinue
     if ($cuCmd -and (Test-Path $cuCmd.Source)) {
       $siblingApp = Join-Path (Split-Path $cuCmd.Source) 'Lively.exe'
@@ -145,7 +155,17 @@ public class KomaWallWin32 {
     $appx = Get-AppxPackage -Name '*Lively*' -ErrorAction SilentlyContinue | Select-Object -First 1
     if ((Test-Path $storeApp) -or $appx) {
       $appxId = if ($appx) { "$($appx.PackageFamilyName)!App" } else { $null }
-      $cliPath = if (Test-Path $storeApp) { $storeApp } elseif ($appx -and (Test-Path (Join-Path $appx.InstallLocation 'Lively.exe'))) { Join-Path $appx.InstallLocation 'Lively.exe' } else { $null }
+      $appxBuildExe = if ($appx) { Join-Path $appx.InstallLocation 'Build\\Lively.exe' } else { $null }
+      $appxRootExe = if ($appx) { Join-Path $appx.InstallLocation 'Lively.exe' } else { $null }
+      $cliPath = if (Test-Path $storeApp) {
+        $storeApp
+      } elseif ($appxBuildExe -and (Test-Path $appxBuildExe)) {
+        $appxBuildExe
+      } elseif ($appxRootExe -and (Test-Path $appxRootExe)) {
+        $appxRootExe
+      } else {
+        $null
+      }
       if ($cliPath -or $appxId) {
         return @{ Cli = $cliPath; App = $cliPath; IsCu = $false; AppxId = $appxId }
       }
