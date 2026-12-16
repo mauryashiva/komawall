@@ -194,11 +194,31 @@ public class KomaWallWin32 {
   if (-not $lively) {
     $winget = Get-Command 'winget' -ErrorAction SilentlyContinue
     if ($winget) {
-      Write-Host "      Installing free open-source Lively Wallpaper (one-time setup)..." -ForegroundColor Yellow
-      & winget install --id rocksdanister.LivelyWallpaper --exact --accept-package-agreements --accept-source-agreements
+      Write-Host "      Installing free open-source Lively Wallpaper via winget (one-time setup)..." -ForegroundColor Yellow
+      try {
+        & winget install --id rocksdanister.LivelyWallpaper --exact --accept-package-agreements --accept-source-agreements
+      } catch {}
       Start-Sleep -Seconds 3
       $lively = Find-LivelyCli
-      $justInstalled = $true
+      if ($lively) { $justInstalled = $true }
+    }
+
+    if (-not $lively) {
+      Write-Host "      Downloading Lively Wallpaper installer directly (one-time setup)..." -ForegroundColor Yellow
+      try {
+        $release = Invoke-RestMethod -Uri 'https://api.github.com/repos/rocksdanister/lively/releases/latest' -Headers @{ 'User-Agent' = 'KomaWall' } -UseBasicParsing
+        $asset = $release.assets | Where-Object { $_.name -match '^lively_setup.*\\.exe$' } | Select-Object -First 1
+        if ($asset -and $asset.browser_download_url) {
+          $setupPath = Join-Path $env:TEMP 'komawall-lively-setup.exe'
+          Invoke-WebRequest -Uri $asset.browser_download_url -OutFile $setupPath -UseBasicParsing
+          Write-Host "      Installing Lively Wallpaper silently..." -ForegroundColor Yellow
+          Start-Process -FilePath $setupPath -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' -Wait
+          Remove-Item -Path $setupPath -Force -ErrorAction SilentlyContinue
+          Start-Sleep -Seconds 3
+          $lively = Find-LivelyCli
+          if ($lively) { $justInstalled = $true }
+        }
+      } catch {}
     }
   }
 
