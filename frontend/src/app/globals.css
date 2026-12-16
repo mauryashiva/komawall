@@ -82,6 +82,26 @@ body {
   }
 }
 
+@keyframes card-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0) scale(1.04);
+  }
+}
+
 @keyframes shimmer-sweep {
   0% {
     transform: translateX(-100%);
@@ -97,6 +117,23 @@ body {
 
 .animate-fade-up {
   animation: fade-up 0.45s var(--ease-spring) both;
+}
+
+.animate-card-reveal {
+  animation: card-reveal 0.48s var(--ease-spring) both;
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-modal-enter,
+  .animate-fade-up,
+  .animate-card-reveal,
+  .animate-float-slow {
+    animation: none !important;
+  }
 }
 
 .skeleton-shimmer {

@@ -8,10 +8,11 @@ import type { AnimationItem } from '@/types/animation';
 
 interface AnimationCardProps {
   item: AnimationItem;
+  index?: number;
   onSelectCommand: (item: AnimationItem) => void;
 }
 
-export function AnimationCard({ item, onSelectCommand }: AnimationCardProps) {
+export function AnimationCard({ item, index = 0, onSelectCommand }: AnimationCardProps) {
   const [hovered, setHovered] = useState(false);
   const [pointer, setPointer] = useState({ x: 0.5, y: 0.5 });
 
@@ -37,9 +38,10 @@ export function AnimationCard({ item, onSelectCommand }: AnimationCardProps) {
       }}
       onMouseMove={handleMouseMove}
       style={{
-        transform: `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${hovered ? 1.014 : 1})`,
+        animationDelay: `${Math.min(index * 45, 320)}ms`,
+        transform: `perspective(1100px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(${hovered ? 1.016 : 1})`,
       }}
-      className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0b10] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_40px_-24px_rgba(0,0,0,0.85)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/25 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_60px_-22px_rgba(0,0,0,0.95)]"
+      className="animate-card-reveal group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0a0b10] shadow-[inset_0_1px_0_rgba(255,255,255,0.06),0_18px_40px_-24px_rgba(0,0,0,0.85)] transition-[transform,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-white/25 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_28px_60px_-22px_rgba(0,0,0,0.95)]"
     >
       <Link
         href={`/w/${item.slug}`}
@@ -114,7 +116,7 @@ export function AnimationCard({ item, onSelectCommand }: AnimationCardProps) {
         <button
           type="button"
           onClick={() => onSelectCommand(item)}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition hover:border-[#efff4f]/40 hover:bg-[#efff4f]/10 hover:text-[#efff4f] active:scale-[0.97]"
+          className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-white/12 bg-white/[0.05] px-3 py-1.5 font-mono text-[11px] font-medium text-zinc-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#efff4f]/45 hover:bg-[#efff4f]/12 hover:text-[#efff4f] active:translate-y-0 active:scale-[0.97]"
         >
           <Terminal className="h-3.5 w-3.5 text-[#efff4f]" />
           <span>CMD</span>

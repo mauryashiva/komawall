@@ -181,9 +181,9 @@ export function AnimationGalleryClient({
       </header>
 
       <main className="relative mx-auto max-w-7xl px-4 pb-20 pt-8 sm:px-6 lg:px-8">
-        <section className="studio-panel relative overflow-hidden rounded-3xl border border-white/[0.09] p-6 sm:p-9 lg:p-10">
-          <div className="pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-cyan-400/[0.09] blur-[90px]" />
-          <div className="pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-[#efff4f]/[0.06] blur-[100px]" />
+        <section className="animate-fade-up studio-panel relative overflow-hidden rounded-3xl border border-white/[0.09] p-6 sm:p-9 lg:p-10">
+          <div className="animate-float-slow pointer-events-none absolute -right-24 -top-28 h-72 w-72 rounded-full bg-cyan-400/[0.09] blur-[90px]" />
+          <div className="animate-float-slow pointer-events-none absolute -bottom-28 left-1/4 h-72 w-72 rounded-full bg-[#efff4f]/[0.06] blur-[100px]" style={{ animationDelay: '-4.5s' }} />
 
           <div className="relative grid gap-8 lg:grid-cols-[1.22fr_0.98fr] lg:items-center">
             <div className="max-w-2xl">
@@ -233,7 +233,7 @@ export function AnimationGalleryClient({
             </div>
 
             {featuredSample ? (
-              <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#06070b]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-24px_rgba(0,0,0,0.9)]">
+              <div className="overflow-hidden rounded-2xl border border-white/12 bg-[#06070b]/95 shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_24px_60px_-24px_rgba(0,0,0,0.9)] transition duration-300 hover:border-white/20">
                 <div className="flex items-center justify-between border-b border-white/[0.07] bg-white/[0.025] px-4 py-2.5">
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -321,7 +321,7 @@ export function AnimationGalleryClient({
                   key={cat}
                   type="button"
                   onClick={() => setCategory(cat)}
-                  className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-medium transition-all ${
+                  className={`shrink-0 rounded-xl px-3.5 py-1.5 text-xs font-medium transition-all duration-200 active:scale-[0.97] ${
                     active
                       ? 'bg-white text-zinc-950 shadow-sm'
                       : 'text-zinc-400 hover:bg-white/[0.05] hover:text-zinc-100'
@@ -406,10 +406,11 @@ export function AnimationGalleryClient({
             aria-label="Animated scenes and live wallpaper gallery"
             className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
-            {filtered.map((item) => (
+            {filtered.map((item, idx) => (
               <AnimationCard
                 key={item.id}
                 item={item}
+                index={idx}
                 onSelectCommand={setActiveModalItem}
               />
             ))}
