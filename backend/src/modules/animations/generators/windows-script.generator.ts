@@ -96,13 +96,20 @@ public class KomaWallWin32 {
 
   function Find-LivelyCli {
     $runningProc = Get-Process -Name 'Lively' -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ($runningProc -and $runningProc.Path -and (Test-Path $runningProc.Path)) {
-      $procDir = Split-Path $runningProc.Path
-      $siblingCu = Join-Path $procDir 'livelycu.exe'
-      if (Test-Path $siblingCu) {
-        return @{ Cli = $siblingCu; App = $runningProc.Path; IsCu = $true; AppxId = $null }
+    if ($runningProc -and $runningProc.Path) {
+      if ($runningProc.Path -like '*\\WindowsApps\\*') {
+        $appxRunning = Get-AppxPackage -Name '*Lively*' -ErrorAction SilentlyContinue | Select-Object -First 1
+        if ($appxRunning) {
+          return @{ Cli = $null; App = $null; IsCu = $false; AppxId = "$($appxRunning.PackageFamilyName)!App" }
+        }
+      } elseif (Test-Path $runningProc.Path) {
+        $procDir = Split-Path $runningProc.Path
+        $siblingCu = Join-Path $procDir 'livelycu.exe'
+        if (Test-Path $siblingCu) {
+          return @{ Cli = $siblingCu; App = $runningProc.Path; IsCu = $true; AppxId = $null }
+        }
+        return @{ Cli = $runningProc.Path; App = $runningProc.Path; IsCu = $false; AppxId = $null }
       }
-      return @{ Cli = $runningProc.Path; App = $runningProc.Path; IsCu = $false; AppxId = $null }
     }
 
     $cuCmd = Get-Command 'livelycu.exe' -ErrorAction SilentlyContinue
@@ -153,22 +160,11 @@ public class KomaWallWin32 {
 
     $storeApp = Join-Path $env:LOCALAPPDATA 'Microsoft\\WindowsApps\\Lively.exe'
     $appx = Get-AppxPackage -Name '*Lively*' -ErrorAction SilentlyContinue | Select-Object -First 1
-    if ((Test-Path $storeApp) -or $appx) {
-      $appxId = if ($appx) { "$($appx.PackageFamilyName)!App" } else { $null }
-      $appxBuildExe = if ($appx) { Join-Path $appx.InstallLocation 'Build\\Lively.exe' } else { $null }
-      $appxRootExe = if ($appx) { Join-Path $appx.InstallLocation 'Lively.exe' } else { $null }
-      $cliPath = if (Test-Path $storeApp) {
-        $storeApp
-      } elseif ($appxBuildExe -and (Test-Path $appxBuildExe)) {
-        $appxBuildExe
-      } elseif ($appxRootExe -and (Test-Path $appxRootExe)) {
-        $appxRootExe
-      } else {
-        $null
-      }
-      if ($cliPath -or $appxId) {
-        return @{ Cli = $cliPath; App = $cliPath; IsCu = $false; AppxId = $appxId }
-      }
+    if ($appx) {
+      return @{ Cli = $null; App = $null; IsCu = $false; AppxId = "$($appx.PackageFamilyName)!App" }
+    }
+    if (Test-Path $storeApp) {
+      return @{ Cli = $storeApp; App = $storeApp; IsCu = $false; AppxId = $null }
     }
 
     return $null
@@ -236,12 +232,41 @@ public class KomaWallWin32 {
     }
 
     $appliedLive = $false
+    if ($lively.AppxId) {
+      Add-Type -TypeDefinition @"
+using System;
+using System.Runtime.InteropServices;
+[ComImport, Guid("2e941141-7f97-4756-ba1d-9decde894a3d"), InterfaceType(ComInterfaceType.InterfaceIsIUnknown)]
+public interface IApplicationActivationManager {
+  int ActivateApplication([In] string appUserModelId, [In] string arguments, [In] uint options, [Out] out uint processId);
+}
+[ComImport, Guid("45BA127D-10A8-46EA-8AB7-56EA9078943C")]
+public class ApplicationActivationManagerClass {}
+public static class KomaWallAam {
+  public static uint Launch(string aumid, string args) {
+    var mgr = (IApplicationActivationManager)new ApplicationActivationManagerClass();
+    uint pid;
+    int hr = mgr.ActivateApplication(aumid, args, 0, out pid);
+    if (hr != 0) throw Marshal.GetExceptionForHR(hr);
+    return pid;
+  }
+}
+"@
+    }
+
     for ($attempt = 1; $attempt -le 4; $attempt++) {
       try {
         if ($lively.IsCu -and $lively.Cli) {
           $global:LASTEXITCODE = 0
           & $lively.Cli setwp --file $liveTarget | Out-Null
           if ($LASTEXITCODE -eq 0) {
+            $appliedLive = $true
+            break
+          }
+        } elseif ($lively.AppxId) {
+          $argStr = 'setwp --file "' + $liveTarget + '"'
+          $pidOut = [KomaWallAam]::Launch($lively.AppxId, $argStr)
+          if ($pidOut -gt 0) {
             $appliedLive = $true
             break
           }
