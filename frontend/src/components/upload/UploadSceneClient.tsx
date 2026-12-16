@@ -467,12 +467,12 @@ export function UploadSceneClient() {
                       Windows CMD Command
                     </span>
                     <CopyButton
-                      text={uploadedItem.winCommand ?? uploadedItem.cmdCommand ?? ''}
+                      text={uploadedItem.winCommand ?? ''}
                       label="Copy CMD"
                     />
                   </div>
                   <pre className="overflow-x-auto rounded-xl border border-white/[0.06] bg-black px-3.5 py-2.5 font-mono text-xs text-[#efff4f]">
-                    {uploadedItem.winCommand ?? uploadedItem.cmdCommand}
+                    {uploadedItem.winCommand ?? ''}
                   </pre>
                 </div>
 

@@ -246,30 +246,6 @@ export function SceneDetailClient({ item }: SceneDetailClientProps) {
             <div>
               <div className="mb-1.5 flex items-center justify-between gap-2">
                 <span className="text-xs font-medium text-zinc-300">
-                  Developer CLI (Node.js + Lively)
-                </span>
-                <CopyButton text={commands.live} label="Copy CLI" />
-              </div>
-              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-black/70 px-3 py-2 font-mono text-xs text-cyan-300">
-                {commands.live}
-              </pre>
-            </div>
-
-            <div>
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-zinc-300">
-                  Local Repo CLI Dev Command
-                </span>
-                <CopyButton text={commands.localCli} label="Copy Dev" />
-              </div>
-              <pre className="overflow-x-auto rounded-xl border border-white/[0.08] bg-black/70 px-3 py-2 font-mono text-xs text-zinc-300">
-                {commands.localCli}
-              </pre>
-            </div>
-
-            <div>
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <span className="text-xs font-medium text-zinc-300">
                   Shareable Scene URL
                 </span>
                 <CopyButton text={item.shareUrl} label="Copy URL" />

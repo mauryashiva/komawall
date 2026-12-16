@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
-import { CheckCircle2, Download, ExternalLink, Monitor, Terminal, X } from 'lucide-react';
+import { CheckCircle2, Download, ExternalLink, Terminal, X } from 'lucide-react';
 import Link from 'next/link';
 import { ScenePreviewMedia } from '@components/animations/ScenePreviewMedia';
 import { CopyButton } from '@components/ui/CopyButton';
@@ -116,41 +116,19 @@ export function CommandModal({ item, onClose }: CommandModalProps) {
             </pre>
           </div>
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <span className="flex items-center gap-1.5 text-[11px] font-medium text-zinc-300">
-                  <Monitor className="h-3.5 w-3.5 text-cyan-400" />
-                  Developer CLI
-                </span>
-                <CopyButton text={commands.live} label="Copy" />
-              </div>
-              <pre className="overflow-x-auto rounded-xl border border-white/[0.06] bg-black/70 px-3 py-2 font-mono text-[11px] text-cyan-300">
-                {commands.live}
-              </pre>
+          <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
+            <div className="mb-1.5 flex items-center justify-between gap-2">
+              <span className="text-[11px] font-medium text-zinc-300">
+                Shareable Scene URL
+              </span>
+              <CopyButton text={item.shareUrl} label="Copy URL" />
             </div>
-
-            <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
-              <div className="mb-1.5 flex items-center justify-between gap-2">
-                <span className="text-[11px] font-medium text-zinc-300">
-                  Shareable Scene URL
-                </span>
-                <CopyButton text={item.shareUrl} label="Copy URL" />
-              </div>
-              <div className="flex items-center rounded-xl border border-white/[0.06] bg-black/70 px-3 py-2 font-mono text-[11px] text-zinc-300">
-                <span className="truncate">{item.shareUrl}</span>
-              </div>
+            <div className="flex items-center rounded-xl border border-white/[0.06] bg-black/70 px-3 py-2 font-mono text-[11px] text-zinc-300">
+              <span className="truncate">{item.shareUrl}</span>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3.5">
-            <p className="text-[11px] text-zinc-500">
-              Dev CLI:{' '}
-              <code className="rounded-md border border-white/10 bg-white/[0.05] px-1.5 py-0.5 text-zinc-300">
-                {commands.localCli}
-              </code>
-            </p>
-            <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2 border-t border-white/[0.08] pt-3.5">
               <a
                 href={item.staticWallpaperUrl}
                 download={`${item.slug}-1920x1080.png`}
@@ -170,7 +148,6 @@ export function CommandModal({ item, onClose }: CommandModalProps) {
               </a>
             </div>
           </div>
-        </div>
       </div>
     </div>
   );
